@@ -1,0 +1,63 @@
+#include <stdio.h>
+int main()
+{
+ int n,i,j,t,at[10],bt[10],ct[10];
+ int tat[10],wt[10],rt[10],st[10];
+ int time=0;
+ float aw=0,atat=0;
+
+  printf("Enter number of processes: ");
+  scanf("%d",&n);
+
+    for(i=0;i<n;i++)
+    {
+        printf("Enter AT and BT of P%d: ",i+1);
+        scanf("%d%d",&at[i],&bt[i]);
+    }
+
+    for(i=0;i<n-1;i++)
+    {
+        for(j=i+1;j<n;j++)
+        {
+            if(at[i]>at[j])
+            {
+                t=at[i];
+                at[i]=at[j];
+                at[j]=t;
+
+                t=bt[i];
+                bt[i]=bt[j];
+                bt[j]=t;
+            }
+        }
+    }
+
+    for(i=0;i<n;i++)
+    {
+        if(time<at[i])
+            time=at[i];
+
+        st[i]=time;
+        ct[i]=st[i]+bt[i];
+        tat[i]=ct[i]-at[i];
+        wt[i]=tat[i]-bt[i];
+        rt[i]=st[i]-at[i];
+
+        time=ct[i];
+        aw+=wt[i];
+        atat+=tat[i];
+    }
+
+    printf("\nP\tAT\tBT\tCT\tTAT\tWT\tRT\n");
+
+    for(i=0;i<n;i++)
+    {
+        printf("P%d\t%d\t%d\t%d\t%d\t%d\t%d\n",
+        i+1,at[i],bt[i],ct[i],tat[i],wt[i],rt[i]);
+    }
+
+    printf("\nAverage WT = %.2f",aw/n);
+    printf("\nAverage TAT = %.2f",atat/n);
+
+    return 0;
+}
